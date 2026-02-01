@@ -23,7 +23,7 @@ docker-compose down -v
 
 docker-compose up --build  
     - up: initialize new container
-    - --build: with a new Dockerfile
+    - --build: when you modify Dockerfile, "build" command makes a new image.
 
 # when you change Dockerfile and just want to build it
 
@@ -32,6 +32,13 @@ docker-compose build
 # when you run a specific service
 
 docker-compose up [service_name]
+
+# when you modify file, you need to build again if "COPY batch ./batch" in Dockerfile.
+# because COPY make a copy of previous batch/ files in image
+
+docker-compose build [service_name]
+
+docker-compose run --rm [service_name]
 
 # when you check api created table in postgreSQL successfully on docker project
 
@@ -45,5 +52,37 @@ with print()
 
 docker-compose logs [container_name]
 
+# when you just want to check one modified file works with built image
+
+docker-compose run --rm batch python batch/insert_rakuten_products.py
+
+docker-compose run --rm [service_name] python [file_path]
+    - run: just run command and end it
+        * up: run and make the container stay
+    - --rm: delete container after runnning command automately
+
+# when you up one service after another
+
+write [profiles: ["manual"] ] under the service statement in docker-compose.yml file 
+run [docker-compose run --rm [service_name] ]
+
+
+# Dockerfile vs docker-compose.yml
+
+Dockerfile: make image (= environment blueprint)
+    1つのサービス（アプリ）を動かすための環境を定義するファイル。
+    どの OS を使うか（FROM）
+    どの依存パッケージを入れるか（RUN）
+    どのコードをコピーするか（COPY）
+    どのコマンドで起動するか（CMD）
+
+docker-compose.yml: manage multiple services
+    複数のコンテナ（サービス）をまとめて起動・停止・連携させるための設定ファイル。
+    どの Dockerfile を使うか（build）
+    どのポートを開けるか（ports）
+    どの環境変数を渡すか（environment）
+    どのボリュームを使うか（volumes）
+    どのサービスと通信するか（depends_on）
+    つまり、アプリ全体の構成図（オーケストレーション）。
 
 
