@@ -1,8 +1,9 @@
 """
 Transform Rakuten API response into DB-friendly format.
 """
+from typing import List, Dict
 
-def transform_products(items: list[dict]) -> list[dict]:
+def transform_products(items: List[Dict]) -> List[Dict]:
     products = []
 
     for item in items:

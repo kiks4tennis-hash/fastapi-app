@@ -1,0 +1,10 @@
+batchの実装
+
+- rakutenAPIでデータ取得し、databaseへ保存 ✓
+- airflowで定期実行可能にする　✓
+
+
+frontの表示
+
+- データを美しいUIで表示する with javascript
+

@@ -14,6 +14,7 @@ curl http://localhost:8000/products
 
 docker-compose down
 docker-compose up
+    - -d: detached mode
 
 # when you change Dockerfile and want to initialize it
 
@@ -66,6 +67,19 @@ docker-compose run --rm [service_name] python [file_path]
 write [profiles: ["manual"] ] under the service statement in docker-compose.yml file 
 run [docker-compose run --rm [service_name] ]
 
+# when you check the container is working
+
+docker ps
+
+# enter airflow in docker
+
+docker exec -it [container_name] bash
+    -> docker-compose exec: in this container,
+    -> bash: initialize bash shell
+    -> -it: interactive mode
+
+cd /app
+python batch/insert_rakuten_products.py
 
 # Dockerfile vs docker-compose.yml
 
